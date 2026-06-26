@@ -1,0 +1,389 @@
+/* ── Reset & base ─────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --red: #D52B1E;
+  --red-dark: #a82318;
+  --bg: #0f1117;
+  --surface: rgba(255, 255, 255, 0.06);
+  --border: rgba(255, 255, 255, 0.10);
+  --text: #f0f0f0;
+  --muted: #8a8f9e;
+  --accent: #4f9cf9;
+  --success: #34d399;
+  --warning: #f59e0b;
+  --sidebar-w: 320px;
+  --radius: 14px;
+}
+
+html,
+body {
+  height: 100%;
+  font-family: 'Inter', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+
+/* ── Layout ──────────────────────────────────────────────────────────────── */
+body {
+  display: flex;
+  overflow: hidden;
+}
+
+.sidebar {
+  width: var(--sidebar-w);
+  min-width: var(--sidebar-w);
+  height: 100vh;
+  background: linear-gradient(180deg, #151820 0%, #0f1117 100%);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px 20px;
+  z-index: 1000;
+  overflow-y: auto;
+}
+
+.map-container {
+  flex: 1;
+  height: 100vh;
+  position: relative;
+}
+
+#map {
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Brand ───────────────────────────────────────────────────────────────── */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-flag {
+  font-size: 2rem;
+}
+
+.brand-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.brand-sub {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ── Form card ───────────────────────────────────────────────────────────── */
+.form-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  backdrop-filter: blur(16px);
+}
+
+.input-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 10px;
+}
+
+.input-row {
+  display: flex;
+  gap: 8px;
+}
+
+#postcode-input {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-family: 'Inter', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: 0.1em;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+#postcode-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(79, 156, 249, .18);
+}
+
+#postcode-input::placeholder {
+  color: var(--muted);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+#submit-btn {
+  background: var(--red);
+  border: none;
+  border-radius: 10px;
+  padding: 12px 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+  transition: background .2s, transform .15s, box-shadow .2s;
+  box-shadow: 0 4px 14px rgba(213, 43, 30, .35);
+}
+
+#submit-btn:hover {
+  background: var(--red-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(213, 43, 30, .45);
+}
+
+#submit-btn:active {
+  transform: translateY(0);
+}
+
+#submit-btn:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-icon {
+  font-size: 1rem;
+  transition: transform .2s;
+}
+
+#submit-btn:not(:disabled):hover .btn-icon {
+  transform: translateX(3px);
+}
+
+.hint {
+  margin-top: 10px;
+  font-size: 0.75rem;
+  color: var(--muted);
+  min-height: 1.2em;
+  transition: color .2s;
+}
+
+.hint.error {
+  color: #f87171;
+}
+
+.hint.success {
+  color: var(--success);
+}
+
+.hint.warning {
+  color: var(--warning);
+}
+
+/* ── Stats card ──────────────────────────────────────────────────────────── */
+.stats-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  backdrop-filter: blur(16px);
+}
+
+.stat {
+  flex: 1;
+  text-align: center;
+}
+
+.stat-value {
+  display: block;
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.stat-label {
+  font-size: 0.72rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.stat-divider {
+  width: 1px;
+  background: var(--border);
+  align-self: stretch;
+}
+
+/* ── Legend ──────────────────────────────────────────────────────────────── */
+.legend {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  backdrop-filter: blur(16px);
+}
+
+.legend-title {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 10px;
+}
+
+.legend-scale {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.legend-dot {
+  display: inline-block;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: .85;
+}
+
+.legend-dot.sm {
+  width: 10px;
+  height: 10px;
+}
+
+.legend-dot.md {
+  width: 18px;
+  height: 18px;
+}
+
+.legend-dot.lg {
+  width: 30px;
+  height: 30px;
+}
+
+/* ── Footer ──────────────────────────────────────────────────────────────── */
+.sidebar-footer {
+  margin-top: auto;
+  font-size: 0.72rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* ── Leaflet popup customisation ─────────────────────────────────────────── */
+.leaflet-popup-content-wrapper {
+  background: #1a1d27;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, .5);
+}
+
+.leaflet-popup-tip {
+  background: #1a1d27;
+}
+
+.popup-inner {
+  padding: 4px 2px;
+}
+
+.popup-plz {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.popup-town {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin: 2px 0 8px;
+}
+
+.popup-count {
+  font-size: 0.82rem;
+}
+
+.popup-count strong {
+  color: var(--accent);
+}
+
+/* ── Animations ──────────────────────────────────────────────────────────── */
+@keyframes pop {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+
+  60% {
+    transform: scale(1.15);
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.bubble-new {
+  animation: pop .4s ease-out;
+}
+
+/* ── Mobile ──────────────────────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  body {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-width: unset;
+    height: auto;
+    max-height: 55vh;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .map-container {
+    height: 45vh;
+  }
+}
+
+/* ── Screen system fix ───────────────────────────────────────────────────── */
+
+.screen {
+  width: 100%;
+  height: 100vh;
+}
+
+/* THIS is the missing piece causing your bug */
+.hidden {
+  display: none !important;
+}

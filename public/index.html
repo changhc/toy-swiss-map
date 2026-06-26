@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swiss Postcode Map · Where Are You From?</title>
+  <meta name="description" content="Submit your Swiss postal code and see where everyone is located on a live interactive map." />
+
+  <!-- Leaflet (loaded always, initialised only on map screen) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── SCREEN 1: Submission form ───────────────────────────────────────── -->
+  <div id="screen-form" class="screen" aria-label="Submit your postcode">
+    <div class="form-wrapper">
+      <div class="hero-flag">🇨🇭</div>
+      <h1 class="hero-title">Where are you from?</h1>
+      <p class="hero-sub">Enter your Swiss postcode and see it appear on the map alongside everyone else.</p>
+
+      <div class="form-card" id="form-card">
+        <label class="input-label" for="postcode-input">Your Swiss Postcode (PLZ)</label>
+        <div class="input-row">
+          <input
+            id="postcode-input"
+            type="text"
+            inputmode="numeric"
+            pattern="\d{4}"
+            maxlength="4"
+            placeholder="e.g. 8001"
+            autocomplete="postal-code"
+            aria-label="Swiss postal code"
+            autofocus
+          />
+          <button id="submit-btn" aria-label="Submit postcode">
+            <span class="btn-text">Show me the map</span>
+            <span class="btn-icon" aria-hidden="true">→</span>
+          </button>
+        </div>
+        <p class="hint" id="hint-msg">Any 4-digit Swiss PLZ from 1000 to 9999</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SCREEN 2: Map view ──────────────────────────────────────────────── -->
+  <div id="screen-map" class="screen hidden" aria-label="Submission map">
+    <!-- Floating stats bar -->
+    <div class="map-topbar">
+      <div class="topbar-brand">🇨🇭 Swiss Postcode Map</div>
+      <div class="topbar-stats">
+        <span class="tstat"><strong id="stat-total">–</strong> pins</span>
+        <span class="tstat-div"></span>
+        <span class="tstat"><strong id="stat-unique">–</strong> postcodes</span>
+      </div>
+      <div class="topbar-legend">
+        <span class="leg-dot sm"></span>1
+        <span class="leg-dot md"></span>5
+        <span class="leg-dot lg"></span>20+
+      </div>
+    </div>
+
+    <!-- Toast for feedback -->
+    <div id="toast" class="toast hidden" role="alert"></div>
+
+    <div id="map"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
